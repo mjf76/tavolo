@@ -1,0 +1,30 @@
+{
+  "name": "tavolo",
+  "version": "0.1.0",
+  "description": "Tavolo: VTT autonomo per D&D 5.5 in presenza (TV + telefoni + DM)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --no-warnings tests/run.ts"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "peerjs": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
