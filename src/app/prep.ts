@@ -25,6 +25,8 @@ export class Prep {
   fileName = "";
   fileStatus = "Nessun pacchetto aperto";
   calib: { n: number; pts: [number, number][] } | null = null;
+  /** ultimo numero di caselle per la calibrazione: resta anche quando il pannello si ricrea */
+  calN = 5;
 
   constructor(e: Engine) {
     this.e = e;

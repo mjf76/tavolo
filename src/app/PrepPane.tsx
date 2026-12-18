@@ -109,7 +109,8 @@ function MapEditor() {
   const a = e.w.A[m.id] || {};
   const s = P.ms;
   const C = e.w.C;
-  const [calN, setCalN] = useState(5);
+  const [calN, setCalN0] = useState(P.calN);
+  const setCalN = (n: number) => { P.calN = n; setCalN0(n); };
   const [lightHas, setLightHas] = useState(!m.lightAuto && !!a.light);
   const [nt, setNt] = useState({ lib: "", nome: "", col: "#b03030", tag: 1, hid: true });
   const nImg = useRef<HTMLInputElement>(null);

@@ -70,19 +70,23 @@ Legenda: **T** = test automatico (`npm test`), **H** = harness in memoria (1 DM 
 | Griglia quadrata ed esagonale, aggancio, distanza, calibrazione 2 clic (calcolo) | ✔ | | ✔ (esagoni DL1) | ✘ |
 | Lettura griglia dal nome file; dall'immagine (autocorrelazione) | nome ✔ | | ✘ | ✘ |
 | Muri/porte: blocco movimento, linea di vista | ✔ | ✔ | ✔ ("C'è un muro") | ✘ |
-| Import .dd2vtt (test-cripta: 30×20, 39 muri, 4 porte, 3 luci) | ✔ | | ✘ (in Prep non provato) | ✘ |
+| Import .dd2vtt (test-cripta: 30×20, 39 muri, 4 porte, 3 luci) | ✔ | | ✔ (in Preparazione, con light automatica) | ✘ |
 | DM → client: campagna, mappa, immagine full/light, video e audio solo alla TV | | ✔ | ✔ | ✘ |
 | Mappa solo DM / solo TV | | ✔ | ✘ | ✘ |
+| Sito pubblicato (mjf76.github.io/tavolo): DM da file, Tavolo e giocatore via PeerJS, video della mappa sulla TV | | | ✔ (pacchetto ridotto da 4 MB) | ✘ |
 | Movimento PG dal telefono (nuovo e vecchio VTT), respinto se attraversa muri o se non è il proprio | | ✔ | ✔ | ✘ |
 | Porte aperte/chiuse dal DM (tocco sulla mappa) | | ✔ | ✔ | ✘ |
 | Nebbia, zone esplorate, buio, torce | | | ✔ (identica tra nuovo e vecchio) | ✘ |
 | Token nascosti / rivela tutti / segni / torcia / duplica | | ✔ | ✔ (tranne duplica) | ✘ |
 | Versioni della mappa (giorno/notte) | | ✔ | ✔ | ✘ |
 | Atmosfere ed effetti sonori al Tavolo | | ✔ | ✔ dati (audio in riproduzione); ascolto ✘ | ✘ |
-| Griglia per schermo; giocatore che arriva tardi | | ✔ | ✘ | ✘ |
+| Griglia per schermo; giocatore che arriva tardi | | ✔ | giocatore in ritardo ✔ | ✘ |
 | Ricollegamento automatico (DM ricaricato, cambio pacchetto) | | | ✔ | ✘ |
+| Zone esplorate conservate dopo la ricarica del DM | | | ✔ (sito pubblicato) | ✘ |
 | Preparazione: apertura, modifica nomi, Posiziona i PG | | | ✔ | ✘ |
-| Preparazione: caricare immagini/uvtt/video/audio, calibrazione col mouse, Salva | | | ✘ | ✘ |
+| Preparazione: calibrazione con 2 clic (99,7 px contro 100 reali) | | | ✔ | ✘ |
+| Preparazione: pacchetto ricostruito e riletto con la mappa nuova (muri, porte, luci, immagini) | | | ✔ (in memoria) | ✘ |
+| Preparazione: finestra di Salva/Salva come su disco; caricare video/audio | | | ✘ | ✘ |
 | Fire TV Silk (prestazioni, video, telecomando) | | | | ✘ |
 
 ## Differenze volute dal vecchio VTT (Fase 1)
@@ -90,6 +94,7 @@ Legenda: **T** = test automatico (`npm test`), **H** = harness in memoria (1 DM 
 - **Ricollegamento più tenace dei client**: se il DM non c'è ancora o ricarica la pagina, TV e telefoni riprovano da soli ogni pochi secondi (prima la TV restava su "Nessun DM con il codice…" finché non si ricaricava). Trovato nella prova B.
 - Il DM ricarica il pacchetto da file (come prima); solo in sviluppo può aprirlo da URL (`?dm=/__pack/dl0`).
 - Il campo `ver` (versione attiva in sessione) non viene scritto nel pacchetto salvato.
+- In Preparazione il numero "Caselle tra i 2 clic" resta quello scritto anche dopo una calibrazione (prima tornava a 5 perché il pannello si ricrea).
 
 ## Limiti noti / da fare
 
@@ -100,4 +105,5 @@ Legenda: **T** = test automatico (`npm test`), **H** = harness in memoria (1 DM 
   - Struttura v1: `campagna.json` + `mappe/<id>/{full,light,video,audio}`, `mappe/<id>/v/<idVersione>/…`, `atmosfere/<id>`.
 - L'harness B gira su un solo PC: i telefoni simulati condividono il `localStorage` con il vecchio VTT (stessa origine), quindi la scelta del PG va forzata a mano. Con telefoni veri non succede.
 - Il bundle pesa 422 KB (130 KB gzip), contro 90 KB + CDN del vecchio file unico: da misurare sulla Fire Stick.
+- Come nel vecchio VTT, se il DM ricarica la pagina si conservano le zone esplorate ma **non le posizioni dei token** decise in sessione (restano quelle salvate in Preparazione). Possibile miglioria: salvarle come le zone esplorate.
 - Serve la fonte dell'SRD 5.2.1 ITA (PDF o testo) per la Fase 4.
