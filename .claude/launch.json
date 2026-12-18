@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tavolo-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite"],
+      "port": 5180,
+      "env": { "TAVOLO_OLD_VTT": "C:/Users/Utente/AppData/Local/Temp/claude/s/450794332622/scratchpad/ref/public/vtt/index.html" }
+    }
+  ]
+}

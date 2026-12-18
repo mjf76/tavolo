@@ -5,7 +5,7 @@
 ## Stato
 
 - **Fase 0 (decisioni): conclusa il 18/12/2026.**
-- Fase 1: da iniziare.
+- **Fase 1 (porting del Tavolo VTT): conclusa il 18/12/2026** — da provare al tavolo (vedi sotto).
 - Riferimento congelato: `D:\GDRIVE\H\APP OWLBEAR RODEO\obr-tavolo\` = GitHub `mjf76/obr-tavolo` @ `0a25f53` (verificato: identico a parte fine riga CRLF e `public/icon.svg`; manca solo `.github/`).
 - Il VTT attuale resta online su `mjf76.github.io/obr-tavolo/vtt/` come **piano B** al tavolo finché Tavolo non lo sostituisce.
 
@@ -17,6 +17,7 @@
 | 2 | Repository | Nuovo repo **`mjf76/tavolo`**, pubblicato su `mjf76.github.io/tavolo/` (GitHub Pages via Actions). `obr-tavolo` resta intatto. |
 | 3 | Stack | **Vite + TypeScript + React**. Mappa, fog e luci su **Canvas** puro (prestazioni su Fire TV/Silk); React per pannelli e schede. PeerJS e JSZip come dipendenze npm nel bundle (niente CDN, così funziona anche in LAN offline). Test con `node --experimental-strip-types`. |
 | 4 | Regole | **SRD 5.2.1 EN + ITA nel repo** in JSON (CC-BY-4.0, attribuzione visibile nell'app), una voce per id con testo `en`/`it`. Contenuti fuori SRD (bestiario MM2024 ITA, manuali) in **pacchetti regole** JSON separati, caricati dal DM (IndexedDB o dentro il `.tavolo.zip`), **mai nel repo**. Gerarchia: manuale > SRD > glossario/CSV. |
+| 5 | Rete | **Protocollo v1 e prefisso PeerJS identici** al vecchio VTT: i due si parlano (DM nuovo con client vecchi e viceversa). Cambiarli solo con un motivo e una versione del protocollo. |
 
 ## Vincoli fissi (dal prompt di avvio)
 
@@ -28,7 +29,7 @@
 6. File: niente modifiche/cancellazioni a file esistenti senza conferma; `obr-tavolo/` congelato; in GDRIVE si sposta in `D:\GDRIVE\_CESTINO` invece di cancellare.
 7. Per ogni funzione si dichiara se è provata **dal vivo** o solo in test/simulazione.
 
-## Architettura prevista
+## Architettura (Fase 1: core, pack, net, session, render, audio, app)
 
 ```
 src/
@@ -49,7 +50,7 @@ tests/              unit + harness multi-client locale
 | # | Fase | Esito provabile al tavolo | Stato |
 |---|---|---|---|
 | 0 | Decisioni | — | ✅ 18/12/2026 |
-| 1 | Porting di Tavolo VTT in struttura modulare, con test | DL0 Saltmarsh si gioca come oggi | da fare |
+| 1 | Porting di Tavolo VTT in struttura modulare, con test | DL0 Saltmarsh si gioca come oggi | ✅ 18/12/2026 (test + harness; manca la prova al tavolo) |
 | 2 | Geometria unificata (muri, porte, visione, UVTT/DD2VTT), luci e buio | le 9 mappe DL1 in `dati/mappe/DL1/` | da fare |
 | 3 | Telefono giocatore a schede: Personaggio / Inventario / Mappa / Dadi | le 5 schede in `dati/pg/` | da fare |
 | 4 | Database regole EN/ITA, ricerca istantanea, link da scheda e stat block | consultazione al tavolo | da fare |
@@ -61,15 +62,42 @@ Prova di riferimento finale: pacchetto completo per la prima parte di **DL1 Drag
 
 ## Verifiche
 
-| Funzione | Test automatici | Harness multi-client | Dal vivo |
-|---|---|---|---|
-| (nessuna ancora) | | | |
+Legenda: **T** = test automatico (`npm test`), **H** = harness in memoria (1 DM + TV + 2 giocatori, Node), **B** = prova nel browser integrato su questo PC con più schede (PeerJS vero via internet, DM + Tavolo + giocatore nuovo + giocatore col **vecchio VTT**), **V** = dal vivo al tavolo (TV/Fire Stick, telefoni veri).
+
+| Funzione | T | H | B | V |
+|---|---|---|---|---|
+| Apertura pacchetti DL0 e DL1, integrità, riscrittura identica | ✔ | | ✔ | ✘ |
+| Griglia quadrata ed esagonale, aggancio, distanza, calibrazione 2 clic (calcolo) | ✔ | | ✔ (esagoni DL1) | ✘ |
+| Lettura griglia dal nome file; dall'immagine (autocorrelazione) | nome ✔ | | ✘ | ✘ |
+| Muri/porte: blocco movimento, linea di vista | ✔ | ✔ | ✔ ("C'è un muro") | ✘ |
+| Import .dd2vtt (test-cripta: 30×20, 39 muri, 4 porte, 3 luci) | ✔ | | ✘ (in Prep non provato) | ✘ |
+| DM → client: campagna, mappa, immagine full/light, video e audio solo alla TV | | ✔ | ✔ | ✘ |
+| Mappa solo DM / solo TV | | ✔ | ✘ | ✘ |
+| Movimento PG dal telefono (nuovo e vecchio VTT), respinto se attraversa muri o se non è il proprio | | ✔ | ✔ | ✘ |
+| Porte aperte/chiuse dal DM (tocco sulla mappa) | | ✔ | ✔ | ✘ |
+| Nebbia, zone esplorate, buio, torce | | | ✔ (identica tra nuovo e vecchio) | ✘ |
+| Token nascosti / rivela tutti / segni / torcia / duplica | | ✔ | ✔ (tranne duplica) | ✘ |
+| Versioni della mappa (giorno/notte) | | ✔ | ✔ | ✘ |
+| Atmosfere ed effetti sonori al Tavolo | | ✔ | ✔ dati (audio in riproduzione); ascolto ✘ | ✘ |
+| Griglia per schermo; giocatore che arriva tardi | | ✔ | ✘ | ✘ |
+| Ricollegamento automatico (DM ricaricato, cambio pacchetto) | | | ✔ | ✘ |
+| Preparazione: apertura, modifica nomi, Posiziona i PG | | | ✔ | ✘ |
+| Preparazione: caricare immagini/uvtt/video/audio, calibrazione col mouse, Salva | | | ✘ | ✘ |
+| Fire TV Silk (prestazioni, video, telecomando) | | | | ✘ |
+
+## Differenze volute dal vecchio VTT (Fase 1)
+
+- **Ricollegamento più tenace dei client**: se il DM non c'è ancora o ricarica la pagina, TV e telefoni riprovano da soli ogni pochi secondi (prima la TV restava su "Nessun DM con il codice…" finché non si ricaricava). Trovato nella prova B.
+- Il DM ricarica il pacchetto da file (come prima); solo in sviluppo può aprirlo da URL (`?dm=/__pack/dl0`).
+- Il campo `ver` (versione attiva in sessione) non viene scritto nel pacchetto salvato.
 
 ## Limiti noti / da fare
 
-- La CLI `gh` non è installata: il repo vuoto `mjf76/tavolo` va creato su GitHub a mano (senza README), poi `git remote add origin` + push.
+- La CLI `gh` non è installata: il repo vuoto `mjf76/tavolo` va creato su GitHub a mano (senza README), poi `git remote add origin https://github.com/mjf76/tavolo.git` + `git push -u origin main`, e in Settings → Pages scegliere "GitHub Actions".
 - Pacchetti di prova (sola lettura, mai modificati):
-  - **DL0**: `D:\GDRIVE\H\DND -Campagna Dragonlance\4_CAMPAGNA\DL0_Saltmarsh\TAVOLO_VTT\DL0_Saltmarsh.tavolo.zip` (85 MB, formato v1: 5 PG, 15 mappe, 20 voci di libreria) + `tavolo_config.json`.
-  - **DL1**: `...\4_CAMPAGNA\DL1\TAVOLO_VTT\DL1_Sessione_01_v3.tavolo.zip` (140 MB, v1 con `atmosfere`, `versioni` di mappa e file `audio`/`video` per mappa).
-  - Struttura v1: `campagna.json` + `mappe/<id>/{full,light,video,audio}` e `mappe/<id>/v/<idVersione>/…`.
+  - **DL0**: `D:\GDRIVE\H\DND -Campagna Dragonlance\4_CAMPAGNA\DL0_Saltmarsh\TAVOLO_VTT\DL0_Saltmarsh.tavolo.zip` (85 MB, formato v1: 5 PG, 15 mappe di cui 1 con fog e 8 animate, 20 voci di libreria) + `tavolo_config.json`.
+  - **DL1**: `...\4_CAMPAGNA\DL1\TAVOLO_VTT\DL1_Sessione_01_v3.tavolo.zip` (140 MB, v1 con 4 atmosfere, 6 mappe con versioni, griglia esagonale, video e audio per mappa).
+  - Struttura v1: `campagna.json` + `mappe/<id>/{full,light,video,audio}`, `mappe/<id>/v/<idVersione>/…`, `atmosfere/<id>`.
+- L'harness B gira su un solo PC: i telefoni simulati condividono il `localStorage` con il vecchio VTT (stessa origine), quindi la scelta del PG va forzata a mano. Con telefoni veri non succede.
+- Il bundle pesa 422 KB (130 KB gzip), contro 90 KB + CDN del vecchio file unico: da misurare sulla Fire Stick.
 - Serve la fonte dell'SRD 5.2.1 ITA (PDF o testo) per la Fase 4.

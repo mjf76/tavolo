@@ -63,27 +63,43 @@ export class PeerClient implements ClientTransport {
   private er: ((m: string) => void)[] = [];
   private dead = false;
 
+  private retryT: ReturnType<typeof setTimeout> | undefined;
+  private gen = 0;
+
   connect(code: string): void {
     this.code = code;
     const peer = new Peer();
     this.peer = peer;
     peer.on("error", (e: { type: string }) => {
-      if (e.type === "peer-unavailable") this.fa.forEach((f) => f("Nessun DM con il codice " + code + ". Controlla il codice e ricarica."));
-      else this.er.forEach((f) => f("Rete: " + e.type));
+      // DM non (ancora) collegato: lo si dice e si riprova, così la TV si ricollega da sola
+      if (e.type === "peer-unavailable") {
+        this.fa.forEach((f) => f("Nessun DM con il codice " + code + " — riprovo… (controlla il codice se non si collega)"));
+        this.retry(4000);
+      } else this.er.forEach((f) => f("Rete: " + e.type));
     });
     peer.on("open", () => this.dial());
+    peer.on("disconnected", () => { if (!this.dead) setTimeout(() => { try { peer.reconnect(); } catch { /* distrutto */ } }, 1000); });
+  }
+  private retry(ms: number) {
+    clearTimeout(this.retryT);
+    this.retryT = setTimeout(() => this.dial(), ms);
   }
   private dial() {
-    if (this.dead || !this.peer) return;
+    if (this.dead || !this.peer || this.peer.disconnected) { if (!this.dead) this.retry(3000); return; }
+    clearTimeout(this.retryT);
+    const g = ++this.gen;
     const c = this.peer.connect(PEER_PREFIX + this.code, { reliable: true });
     const w = wrap(c);
     this.conn = w;
-    c.on("open", () => this.op.forEach((f) => f(w)));
-    c.on("data", (d) => this.da.forEach((f) => f(d)));
+    // se in 10 s non si apre, si riprova da capo
+    const guard = setTimeout(() => { if (g === this.gen && !c.open) { try { c.close(); } catch { /* niente */ } this.dial(); } }, 10000);
+    c.on("open", () => { clearTimeout(guard); if (g === this.gen) this.op.forEach((f) => f(w)); });
+    c.on("data", (d) => { if (g === this.gen) this.da.forEach((f) => f(d)); });
     c.on("close", () => {
-      if (this.dead) return;
+      clearTimeout(guard);
+      if (this.dead || g !== this.gen) return;
       this.lo.forEach((f) => f());
-      setTimeout(() => this.dial(), 3000);
+      this.retry(3000);
     });
   }
   onOpen(fn: (c: Conn) => void) { this.op.push(fn); }
@@ -91,5 +107,5 @@ export class PeerClient implements ClientTransport {
   onLost(fn: () => void) { this.lo.push(fn); }
   onFatal(fn: (m: string) => void) { this.fa.push(fn); }
   onError(fn: (m: string) => void) { this.er.push(fn); }
-  destroy() { this.dead = true; this.peer?.destroy(); this.peer = null; }
+  destroy() { this.dead = true; clearTimeout(this.retryT); this.peer?.destroy(); this.peer = null; }
 }

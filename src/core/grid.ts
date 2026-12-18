@@ -95,3 +95,25 @@ export function applyGridSize(m: Mappa): void {
     t.y = Math.min(t.y, m.h - 0.5);
   });
 }
+
+/** vertici di un esagono di centro (cx, cy) */
+export function hexPathPts(m: GridMap, cx: number, cy: number, rad: number): [number, number][] {
+  const a0 = gt(m) === "hexP" ? Math.PI / 6 : 0;
+  const out: [number, number][] = [];
+  for (let i = 0; i < 6; i++) { const a = a0 + i * Math.PI / 3; out.push([cx + rad * Math.cos(a), cy + rad * Math.sin(a)]); }
+  return out;
+}
+/** centri degli esagoni che coprono la mappa */
+export function hexCentersOf(m: GridMap & { w: number; h: number }): [number, number][] {
+  const W = m.w, H = m.h;
+  const a = wToHex(m, 0, 0), b = wToHex(m, W, H), c = wToHex(m, W, 0), d = wToHex(m, 0, H);
+  const qs = [a[0], b[0], c[0], d[0]], rs = [a[1], b[1], c[1], d[1]];
+  const out: [number, number][] = [];
+  for (let q = Math.min(...qs) - 2; q <= Math.max(...qs) + 2; q++)
+    for (let r = Math.min(...rs) - 2; r <= Math.max(...rs) + 2; r++) {
+      const [cx, cy] = hexToW(m, q, r);
+      if (cx < -1 || cy < -1 || cx > W + 1 || cy > H + 1) continue;
+      out.push([cx, cy]);
+    }
+  return out;
+}

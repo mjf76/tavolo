@@ -1,0 +1,54 @@
+:root{--bg:#111;--fg:#eee;--acc:#e0b040;--pan:#1c1c21;--line:#3a3a42;--mut:#9a9aa5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:var(--fg);background:#2a2a31;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+button{cursor:pointer}button.pri{background:var(--acc);color:#111;border:0;font-weight:600}
+button.sm{padding:3px 8px;font-size:13px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+input[type=color]{padding:2px;height:34px}
+label.ck{display:flex;gap:8px;align-items:center;margin:4px 0}
+.hide{display:none!important}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+#start h1{margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#inCode{width:120px;text-align:center;letter-spacing:6px;font-size:22px}
+#stage{position:fixed;inset:0}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+/* prep */
+body.prep #stage{left:420px}
+#prepPane{position:fixed;left:0;top:0;bottom:0;width:420px;overflow:auto;background:var(--pan);border-right:1px solid var(--line);padding:12px 14px 40px}
+#prepPane h2{font-size:15px;color:var(--acc);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em}
+#prepPane .q{border-left:3px solid var(--line);padding:4px 0 6px 10px;margin:10px 0}
+#prepPane .q b{display:block;margin-bottom:4px}
+#prepPane .st{font-size:12px;color:var(--mut);margin-top:3px}
+.pgrow{display:grid;grid-template-columns:1fr 1fr 44px 74px 28px;gap:4px;margin-bottom:4px;align-items:center}
+.pgrow input{width:100%;padding:5px 6px}
+.mapItem{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;cursor:pointer}
+.mapItem.sel{border-color:var(--acc);background:#2a2618}
+.tag{font-size:11px;padding:1px 5px;border-radius:5px;background:#333;margin-left:3px;color:#ccc}
+.tline{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid #2a2a2a;font-size:14px}
+.tline .n{flex:1}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+/* hud */
+#hud{position:fixed;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;pointer-events:none;z-index:5}
+#hud>*{pointer-events:auto}
+#badge{margin-right:auto;background:#000b;padding:6px 10px;border-radius:8px;font-size:13px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;padding:8px;background:#000c;z-index:5;flex-wrap:wrap}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:var(--pan);border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px 16px 24px;z-index:8}
+.sheet h3{margin:0 0 10px;color:var(--acc);font-size:16px}
+.sheet .x{position:absolute;right:12px;top:10px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #2a2a2a}
+.mrow.on{color:var(--acc)}
+.lib button.on{outline:2px solid var(--acc)}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 10px}.vrow button.on{background:var(--acc);color:#000}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2 label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+.g2 input,.g2 select{width:100%}
+#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000c;z-index:7;font-size:18px;text-align:center;padding:20px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:8px 0}
+.lib button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;font-size:11px;line-height:1.15}
+.lib img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#333}
+.librow{display:grid;grid-template-columns:34px 1fr 64px 28px;gap:5px;align-items:center;margin-bottom:4px}
+.librow img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.librow input,.librow select{padding:4px 5px;width:100%}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#000e;padding:8px 14px;border-radius:8px;z-index:9;max-width:90vw}
