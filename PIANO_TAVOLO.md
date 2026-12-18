@@ -68,5 +68,8 @@ Prova di riferimento finale: pacchetto completo per la prima parte di **DL1 Drag
 ## Limiti noti / da fare
 
 - La CLI `gh` non è installata: il repo vuoto `mjf76/tavolo` va creato su GitHub a mano (senza README), poi `git remote add origin` + push.
-- Serve il pacchetto `DL0 Saltmarsh .tavolo.zip` (percorso da indicare) per la prova di compatibilità della Fase 1.
+- Pacchetti di prova (sola lettura, mai modificati):
+  - **DL0**: `D:\GDRIVE\H\DND -Campagna Dragonlance\4_CAMPAGNA\DL0_Saltmarsh\TAVOLO_VTT\DL0_Saltmarsh.tavolo.zip` (85 MB, formato v1: 5 PG, 15 mappe, 20 voci di libreria) + `tavolo_config.json`.
+  - **DL1**: `...\4_CAMPAGNA\DL1\TAVOLO_VTT\DL1_Sessione_01_v3.tavolo.zip` (140 MB, v1 con `atmosfere`, `versioni` di mappa e file `audio`/`video` per mappa).
+  - Struttura v1: `campagna.json` + `mappe/<id>/{full,light,video,audio}` e `mappe/<id>/v/<idVersione>/…`.
 - Serve la fonte dell'SRD 5.2.1 ITA (PDF o testo) per la Fase 4.
