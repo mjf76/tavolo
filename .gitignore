@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+# contenuti privati (fuori SRD): mai nel repo
+privati/
+*.tavolo.zip
