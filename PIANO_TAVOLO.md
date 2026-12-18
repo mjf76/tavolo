@@ -93,7 +93,7 @@ Legenda: **T** = test automatico (`npm test`), **H** = harness in memoria (1 DM 
 
 ## Limiti noti / da fare
 
-- La CLI `gh` non è installata: il repo vuoto `mjf76/tavolo` va creato su GitHub a mano (senza README), poi `git remote add origin https://github.com/mjf76/tavolo.git` + `git push -u origin main`, e in Settings → Pages scegliere "GitHub Actions".
+- Pubblicato il 18/12/2026: repo `mjf76/tavolo`, sito `https://mjf76.github.io/tavolo/` (Pages da GitHub Actions a ogni push su main).
 - Pacchetti di prova (sola lettura, mai modificati):
   - **DL0**: `D:\GDRIVE\H\DND -Campagna Dragonlance\4_CAMPAGNA\DL0_Saltmarsh\TAVOLO_VTT\DL0_Saltmarsh.tavolo.zip` (85 MB, formato v1: 5 PG, 15 mappe di cui 1 con fog e 8 animate, 20 voci di libreria) + `tavolo_config.json`.
   - **DL1**: `...\4_CAMPAGNA\DL1\TAVOLO_VTT\DL1_Sessione_01_v3.tavolo.zip` (140 MB, v1 con 4 atmosfere, 6 mappe con versioni, griglia esagonale, video e audio per mappa).
